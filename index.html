@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LutStudio – Unduh APK</title>
-<meta name="description" content="Unduh LutStudio v1.0.2, koleksi LUT untuk SmoothCam di Android.">
+<meta name="claude:search" content="Halaman unduhan minimalis untuk aplikasi Android LutStudio. Berisi tombol unduh APK, hitung mundur rilis, contoh warna, cara pasang, dan tanya jawab.">
+<meta name="description" content="Unduh LutStudio, koleksi LUT untuk SmoothCam di Android.">
 <style>
 :root{--bg:#f4f7fc;--ink:#0e1530;--soft:#53607a;--blue:#2f58d9;--line:#d8e0f0;color-scheme:light}
 *{box-sizing:border-box}
@@ -41,7 +42,10 @@ details p{color:var(--soft);margin:8px 0 0}
 .btn{margin:0 8px 8px 0}
 .btn.alt{background:transparent;color:var(--ink);border:1px solid var(--ink)}
 .btn.alt:hover{color:#fff;background:var(--blue)}
-.social{margin-top:20px}
+.btn.locked{background:#c9d1e3;color:#3a4664;cursor:not-allowed}
+[hidden]{display:none!important}
+#timerBox{margin:0 0 24px}
+#timer{font-size:2.6rem;font-weight:700;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -69,13 +73,12 @@ details p{color:var(--soft);margin:8px 0 0}
 </svg>
 <h1>Warna sinematik untuk SmoothCam.</h1>
 <p>LutStudio adalah koleksi LUT di ponsel Android. Pilih tampilan warna, lihat pratinjaunya, lalu pakai di SmoothCam.</p>
-<a class="btn" href="https://www.mediafire.com/file/94bis3uqsgu52nh/LutStudio-v1.0.2.apk/file" rel="noopener">Unduh LutStudio v1.0.2 (terbaru)</a>
-<a class="btn alt" href="https://www.mediafire.com/file/2sr7e8pyz56vo0g/LutStudio_v1.0.1.apk/file" rel="noopener">Versi lama v1.0.1</a>
+<a class="btn" id="v103" rel="noopener" hidden>Unduh LutStudio v1.0.3 (terbaru)</a>
+<div id="timerBox"><div id="status">Versi baru keluar pukul 12.00 WIB, dalam</div><div id="timer" role="timer">--:--:--</div></div>
+<noscript><small>Aktifkan JavaScript untuk melihat versi terbaru.</small></noscript>
+<a class="btn alt" hidden href="https://www.mediafire.com/file/94bis3uqsgu52nh/LutStudio-v1.0.2.apk/file" rel="noopener">Unduh LutStudio v1.0.2</a>
+<a class="btn alt" hidden href="https://www.mediafire.com/file/2sr7e8pyz56vo0g/LutStudio_v1.0.1.apk/file" rel="noopener">Versi lama v1.0.1</a>
 <small>Untuk Android. File diunduh lewat MediaFire.</small>
-<div class="social">
-<a class="btn alt" href="https://tiktok.com/@nocaounter3" target="_blank" rel="noopener">TikTok</a>
-<a class="btn alt" href="https://t.me/LutStudioCmnty" target="_blank" rel="noopener">Grup Telegram</a>
-</div>
 </header>
 
 <section id="fitur">
@@ -98,7 +101,7 @@ details p{color:var(--soft);margin:8px 0 0}
 <h2>Cara pasang</h2>
 <ol>
 <li>Tekan tombol unduh, lalu lanjutkan unduhan di halaman MediaFire.</li>
-<li>Buka file <strong>LutStudio-v1.0.2.apk</strong>.</li>
+<li>Buka file APK LutStudio yang sudah diunduh.</li>
 <li>Jika diminta, izinkan pemasangan dari browser atau pengelola file yang Anda pakai.</li>
 <li>Tekan Pasang. Setelah selesai, matikan lagi izin tersebut.</li>
 </ol>
@@ -113,5 +116,26 @@ details p{color:var(--soft);margin:8px 0 0}
 
 <footer>LutStudio bukan bagian resmi dari SmoothCam.</footer>
 </div>
+<script>
+// Ubah tanggal dan jam rilis di sini (+07:00 = WIB)
+var BUKA = new Date("2026-12-30T12:00:00+07:00").getTime();
+var tombol = document.getElementById("v103");
+function cek(){
+  var sisa = BUKA - Date.now();
+  if (sisa <= 0) {
+    tombol.href = "https://www.mediafire.com/file/gtv0vnfngx33z4c/LutStudio-v1.0.3.apk/file";
+    tombol.hidden = false;
+    document.querySelectorAll(".btn.alt").forEach(function(b){ b.hidden = false; });
+    document.getElementById("timerBox").hidden = true;
+    return;
+  }
+  var d = Math.ceil(sisa / 1000);
+  document.getElementById("timer").textContent =
+    [Math.floor(d / 3600), Math.floor(d % 3600 / 60), d % 60]
+      .map(function(n){ return String(n).padStart(2, "0"); }).join(":");
+  setTimeout(cek, sisa % 1000 || 1000);
+}
+cek();
+</script>
 </body>
 </html>
